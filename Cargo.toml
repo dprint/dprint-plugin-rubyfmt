@@ -1,0 +1,39 @@
+[package]
+name = "dprint-plugin-rubyfmt"
+version = "0.0.1"
+authors = ["David Sherret <dsherret@gmail.com>"]
+edition = "2024"
+homepage = "https://github.com/dprint/dprint-plugin-rubyfmt"
+keywords = ["formatting", "formatter", "ruby", "rubyfmt"]
+license = "MIT"
+repository = "https://github.com/dprint/dprint-plugin-rubyfmt"
+description = "Ruby formatter for dprint via rubyfmt."
+
+[lib]
+crate-type = ["lib", "cdylib"]
+
+[profile.release]
+opt-level = 3
+debug = false
+lto = true
+debug-assertions = false
+overflow-checks = false
+panic = "abort"
+
+[features]
+wasm = ["serde_json", "dprint-core/wasm"]
+
+[dependencies]
+dprint-core = { version = "0.80.8", default-features = false }
+ruby-prism-sys = "1.9.0"
+rubyfmt = { git = "https://github.com/fables-tales/rubyfmt", tag = "v0.14.1", default-features = false }
+serde = { version = "1.0.210", features = ["derive"] }
+serde_json = { version = "1.0", optional = true }
+thiserror = "2"
+
+[build-dependencies]
+cc = "1"
+
+[dev-dependencies]
+dprint-development = "0.12.2"
+serde_json = { version = "1.0" }

@@ -1,0 +1,10 @@
+# wasm32-unknown-unknown has no libc, so Prism (C, built by ruby-prism-sys) gets
+# the headers in wasm-libc/include, and build.rs links in their implementation.
+# Every header includes the real one when not targeting wasm32-unknown-unknown,
+# since this also reaches native C builds. MSVC doesn't read `C_INCLUDE_PATH`.
+[env]
+C_INCLUDE_PATH = { value = "wasm-libc/include", relative = true, force = true }
+# Prism without the parts that need a filesystem or that rubyfmt doesn't use, for
+# both its C build and its bindgen run
+CFLAGS_wasm32_unknown_unknown = "-DPRISM_HAS_NO_FILESYSTEM -DPRISM_EXCLUDE_SERIALIZATION -DPRISM_EXCLUDE_JSON -DPRISM_EXCLUDE_PACK -DPRISM_EXCLUDE_PRETTYPRINT"
+"BINDGEN_EXTRA_CLANG_ARGS_wasm32-unknown-unknown" = "-DPRISM_HAS_NO_FILESYSTEM -DPRISM_EXCLUDE_SERIALIZATION -DPRISM_EXCLUDE_JSON -DPRISM_EXCLUDE_PACK -DPRISM_EXCLUDE_PRETTYPRINT"

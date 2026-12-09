@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://plugins.dprint.dev/dprint/dprint-plugin-rubyfmt/0.0.0/schema.json",
+  "type": "object",
+  "x-playground": {
+    "input": [
+      "# frozen_string_literal: true",
+      "",
+      "module Weather",
+      "  class Report",
+      "    attr_reader :city,:readings",
+      "    def initialize(city, readings=[])",
+      "      @city=city",
+      "      @readings = readings",
+      "    end",
+      "",
+      "    def summary",
+      "      return \"no readings for #{city}\" if readings.empty?",
+      "      highs = readings.map { |r| r[:high] }.select{|h| h > 0}",
+      "      average = highs.sum / highs.size.to_f",
+      "      if average > 25 then \"hot (#{average.round(1)})\" else \"mild (#{average.round(1)})\" end",
+      "    end",
+      "",
+      "    def to_h = {city: city, summary: summary, count: readings.size}",
+      "  end",
+      "end"
+    ]
+  },
+  "properties": {
+    "newLineKind": {
+      "description": "The kind of newline to use.",
+      "type": "string",
+      "default": "lf",
+      "oneOf": [{
+        "const": "auto",
+        "description": "For each file, uses the newline kind found at the end of the last line."
+      }, {
+        "const": "crlf",
+        "description": "Uses carriage return, line feed."
+      }, {
+        "const": "lf",
+        "description": "Uses line feed."
+      }]
+    }
+  }
+}
