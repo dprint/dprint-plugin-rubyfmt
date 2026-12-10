@@ -2,7 +2,7 @@ Wrapper plugin that formats Ruby code via [rubyfmt](https://github.com/fables-ta
 
 Formats .rb, .rbi, .rake, .gemspec and .ru files, along with Gemfile and Rakefile.
 
-## Install and Setup
+## Install and setup
 
 In your project's directory with a dprint.json file, run:
 
