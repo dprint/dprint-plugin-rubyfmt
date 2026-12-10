@@ -17,7 +17,6 @@
     ],
     "configExcludes": []
   },
-  "x-overview": "Wrapper plugin that formats Ruby code via [rubyfmt](https://github.com/fables-tales/rubyfmt). It runs rubyfmt and the Prism parser compiled to Wasm, so Ruby doesn't need to be installed.\n\nFormats .rb, .rbi, .rake, .gemspec and .ru files, along with Gemfile and Rakefile.\n\n## Install and Setup\n\nIn your project's directory with a dprint.json file, run:\n\n```shellsession\ndprint add rubyfmt\n```\n\nThis will update your config file to have an entry for the plugin.\n\n```json\n{\n  \"plugins\": [\n    \"npm:@dprint/rubyfmt@x.x.x\"\n  ]\n}\n```\n\n## Configuration\n\nrubyfmt has no formatting options, so files are always indented with two spaces and wrapped at 120 columns, and the global `lineWidth`, `indentWidth` and `useTabs` don't apply. The only option is `newLineKind`, which defaults to the global `newLineKind`, or `\"lf\"`.\n\n```json\n{\n  \"rubyfmt\": {\n    \"newLineKind\": \"crlf\"\n  }\n}\n```\n\nThe rubyfmt CLI's `--header-opt-in` and `--header-opt-out` aren't supported, so use dprint's `excludes` to skip files.\n",
   "x-playground": {
     "input": [
       "# frozen_string_literal: true",
