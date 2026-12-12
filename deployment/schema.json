@@ -13,7 +13,13 @@
     "fileExtensions": [
       "rb",
       "rake",
-      "gemspec"
+      "gemspec",
+      "rbi",
+      "ru"
+    ],
+    "fileNames": [
+      "Gemfile",
+      "Rakefile"
     ],
     "configExcludes": []
   },
